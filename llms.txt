@@ -1,0 +1,13 @@
+# GlobalStream
+
+> GlobalStream offers live world news, weather, gold, dollar and petrol rates, live flights and prayer times in 16 languages, free.
+
+Homepage: https://globalstream.anwaardigital.com
+
+## Key pages
+
+- [GlobalStream homepage](https://globalstream.anwaardigital.com): live news, weather, rates and prayer times
+- [Live flights map](https://globalstream.anwaardigital.com/flights.html): live plane map for Pakistan, the Gulf and worldwide
+- [Anwaar Digital](https://anwaardigital.com): free Android apps and Anwaar AI
+- [Free Tools](https://freetools.anwaardigital.com): 129 free browser tools
+- [CyberSec Hub](https://cybersechub.anwaardigital.com): free cybersecurity learning
