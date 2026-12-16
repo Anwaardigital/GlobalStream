@@ -118,6 +118,8 @@ footer{border-top:2px solid var(--navy);padding:20px 16px;text-align:center;colo
 <option value="world">Worldwide (live)</option>
 </select></label>
 <button type="button" class="primary" id="flRefresh">Refresh now</button>
+<div style="margin-top:10px"><label>Find my flight: <input id="flSearch" type="text" placeholder="e.g. MXD131" style="font-size:16px;padding:6px;text-transform:uppercase"></label>
+<button type="button" class="primary" id="flFind">Find flight</button></div>
 <span id="flCount" class="small" style="margin-left:8px">Loading…</span>
 </div>
 <div id="flMap" style="height:520px;border-radius:12px;margin-top:12px;border:1px solid var(--line)"></div>
@@ -159,6 +161,15 @@ function loadFlights(){
   var area = document.getElementById('flRegion').value;
   var q = area === 'world' ? '?endpoint=adsb&area=world' : '?endpoint=adsb';
   if (area === 'world') map.setView([20, 0], 2); else map.setView([24.86, 67.00], 6);
+  loadFlightsQ(q, false);
+}
+function findFlight(){
+  var f = document.getElementById('flSearch').value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if (!f) return;
+  document.getElementById('flErr').textContent = '';
+  loadFlightsQ('?endpoint=adsb&flight=' + f, true);
+}
+function loadFlightsQ(q, center){
   fetch(GS_PROXY + q, { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error('feed ' + r.status); return r.json(); }).then(function(d){
     var planes = (d && d.data && d.data.planes) || [];
     layer.clearLayers();
@@ -169,10 +180,11 @@ function loadFlights(){
       var hdg = 0;
       var icon = L.divIcon({ className: '', html: '<div style="transform: rotate(' + hdg + 'deg); line-height:0;">' + PLANE_SVG + '</div>', iconSize: [26,26], iconAnchor: [13,13] });
       var fl = (p.flight||'').trim() || '—';
-      var altFt = p.alt==null ? '—' : fmt(p.alt*3.28084, 0) + ' ft';
+      var altFt = p.alt==null ? '—' : fmt(p.alt, 0) + ' ft';
       var spd = p.speed==null ? '—' : fmt(p.speed*1.852, 0) + ' km/h';
       var pop = '<b>Flight ' + esc(fl) + '</b><br>Altitude: ' + altFt + '<br>Speed: ' + spd + '<br>Position: ' + fmt(p.lat,2) + ', ' + fmt(p.lon,2);
-      L.marker([p.lat, p.lon], { icon: icon }).bindPopup(pop).addTo(layer);
+      var mk = L.marker([p.lat, p.lon], { icon: icon }).bindPopup(pop).addTo(layer);
+      if (center) { map.setView([p.lat, p.lon], 6); mk.openPopup(); }
       shown++;
     });
     document.getElementById('flCount').textContent = shown + ' planes in view · updated ' + new Date().toLocaleTimeString();
@@ -182,6 +194,7 @@ function loadFlights(){
   });
 }
 document.getElementById('flRefresh').addEventListener('click', loadFlights);
+document.getElementById('flFind').addEventListener('click', findFlight);
 document.getElementById('flRegion').addEventListener('change', loadFlights);
 loadFlights();
 setInterval(loadFlights, 60000);
