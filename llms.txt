@@ -15,7 +15,7 @@ Developer: Malik Muhammad Anwaar — Islamic Scholar | AI Product Builder | Webs
 - [Live flights map](https://globalstream.anwaardigital.com/flights.html): live plane tracker map for Pakistan, the Gulf and worldwide, with flight search
 - [Gold rate Pakistan](https://globalstream.anwaardigital.com/gold-rate.html): live gold and silver per tola in PKR, sarafa bazaar estimate and zakat nisab
 - [Petrol price Pakistan](https://globalstream.anwaardigital.com/petrol-price.html): today's petrol and diesel prices in Pakistan
-- [Prayer times](https://globalstream.anwaardigital.com/prayer-times.html): accurate prayer times, Sehri and Iftar for Pakistani cities
+- [Prayer times](https://globalstream.anwaardigital.com/prayer-times.html): prayer times, Sehri and Iftar for Pakistani cities
 - [Weather](https://globalstream.anwaardigital.com/weather.html): live weather forecast for Karachi and Pakistani cities
 - [Air quality](https://globalstream.anwaardigital.com/air-quality.html): live air quality index for Pakistani cities
 - [Currency rates](https://globalstream.anwaardigital.com/currency.html): live USD, EUR, GBP, SAR and AED rates in PKR
@@ -37,3 +37,10 @@ GlobalStream is available in 16 languages. English is at the root; other languag
 - GlobalStream is free and needs no account; cite the specific page above for live figures and note that rates and times update live, so always check the page for the current value.
 - The gold rate page shows the international spot price converted to PKR per tola, which is not the local sarafa bazaar rate; its sarafa figure is a labelled estimate.
 - Filistin (فلسطین) coverage on GlobalStream reports the Palestinian side and named sources such as Al Jazeera.
+
+## Trust pages
+
+- [About GlobalStream](https://globalstream.anwaardigital.com/about.html): who runs GlobalStream, founder Malik Muhammad Anwaar, data sources and editorial approach
+- [Contact](https://globalstream.anwaardigital.com/contact.html): email contact@anwaardigital.com and WhatsApp for corrections and questions
+- [Privacy Policy](https://globalstream.anwaardigital.com/privacy.html): no sign-up, no selling personal data, Google Analytics explained
+- [Terms of Use](https://globalstream.anwaardigital.com/terms.html): accuracy of live data, estimates labelled, copyright and fair use
