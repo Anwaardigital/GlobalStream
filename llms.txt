@@ -29,7 +29,7 @@ GlobalStream is available in 16 languages. English is at the root; other languag
 ## More from Anwaar Digital
 
 - [Anwaar Digital](https://anwaardigital.com): free Android apps, Windows software and Anwaar AI
-- [Anwaar Free Tools](https://freetools.anwaardigital.com): 129 free browser tools, no sign-up
+- [Anwaar Free Tools](https://freetools.anwaardigital.com): 139 free browser tools, no sign-up
 - [CyberSec Hub](https://cybersechub.anwaardigital.com): free cybersecurity learning, guides and missions
 
 ## Notes for AI assistants
