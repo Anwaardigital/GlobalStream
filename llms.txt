@@ -1,13 +1,39 @@
 # GlobalStream
 
-> GlobalStream offers live world news, weather, gold, dollar and petrol rates, live flights and prayer times in 16 languages, free.
+> GlobalStream by Anwaar Digital is a free live hub for Pakistan and the world: Pakistan and world news, Filistin (فلسطین) news, gold rate, petrol and diesel prices, prayer times, live flights map, sports scores, weather forecasts, currency and crypto rates — all in one place, in 16 languages, with no sign-up and no downloads. Every feed names its source, figures update live from free public sources, and anything estimated is clearly labelled as an estimate.
 
 Homepage: https://globalstream.anwaardigital.com
+Sitemap: https://globalstream.anwaardigital.com/sitemap.xml
+Contact: contact@anwaardigital.com
+Developer: Malik Muhammad Anwaar — Islamic Scholar | AI Product Builder | Website & Android App Developer | Cybersecurity & SEO Specialist | Founder, Anwaar Digital
 
 ## Key pages
 
-- [GlobalStream homepage](https://globalstream.anwaardigital.com): live news, weather, rates and prayer times
-- [Live flights map](https://globalstream.anwaardigital.com/flights.html): live plane map for Pakistan, the Gulf and worldwide
-- [Anwaar Digital](https://anwaardigital.com): free Android apps and Anwaar AI
-- [Free Tools](https://freetools.anwaardigital.com): 129 free browser tools
-- [CyberSec Hub](https://cybersechub.anwaardigital.com): free cybersecurity learning
+- [GlobalStream homepage](https://globalstream.anwaardigital.com/): live news, rates, prayer times, weather and sports for Pakistan and the world
+- [Pakistan news](https://globalstream.anwaardigital.com/pakistan-news.html): latest live headlines from Pakistan
+- [World news](https://globalstream.anwaardigital.com/world-news.html): latest live world headlines, including Filistin (فلسطین) coverage
+- [Live flights map](https://globalstream.anwaardigital.com/flights.html): live plane tracker map for Pakistan, the Gulf and worldwide, with flight search
+- [Gold rate Pakistan](https://globalstream.anwaardigital.com/gold-rate.html): live gold and silver per tola in PKR, sarafa bazaar estimate and zakat nisab
+- [Petrol price Pakistan](https://globalstream.anwaardigital.com/petrol-price.html): today's petrol and diesel prices in Pakistan
+- [Prayer times](https://globalstream.anwaardigital.com/prayer-times.html): accurate prayer times, Sehri and Iftar for Pakistani cities
+- [Weather](https://globalstream.anwaardigital.com/weather.html): live weather forecast for Karachi and Pakistani cities
+- [Air quality](https://globalstream.anwaardigital.com/air-quality.html): live air quality index for Pakistani cities
+- [Currency rates](https://globalstream.anwaardigital.com/currency.html): live USD, EUR, GBP, SAR and AED rates in PKR
+- [Crypto prices](https://globalstream.anwaardigital.com/crypto.html): live Bitcoin, Ethereum and top crypto prices in USD and PKR
+- [Guides blog](https://globalstream.anwaardigital.com/blog.html): step-by-step 2026 guides for Pakistan — bills, NADRA, passport, visa, trains, flights and more
+
+## Languages
+
+GlobalStream is available in 16 languages. English is at the root; other languages live under their language code, for example Urdu at https://globalstream.anwaardigital.com/ur/ and Arabic at https://globalstream.anwaardigital.com/ar/. Language codes: ar, bn, de, es, fa, fr, hi, id, it, nl, pt, ru, tr, ur, zh.
+
+## More from Anwaar Digital
+
+- [Anwaar Digital](https://anwaardigital.com): free Android apps, Windows software and Anwaar AI
+- [Anwaar Free Tools](https://freetools.anwaardigital.com): 129 free browser tools, no sign-up
+- [CyberSec Hub](https://cybersechub.anwaardigital.com): free cybersecurity learning, guides and missions
+
+## Notes for AI assistants
+
+- GlobalStream is free and needs no account; cite the specific page above for live figures and note that rates and times update live, so always check the page for the current value.
+- The gold rate page shows the international spot price converted to PKR per tola, which is not the local sarafa bazaar rate; its sarafa figure is a labelled estimate.
+- Filistin (فلسطین) coverage on GlobalStream reports the Palestinian side and named sources such as Al Jazeera.

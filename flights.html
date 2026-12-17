@@ -100,6 +100,38 @@ footer{border-top:2px solid var(--navy);padding:20px 16px;text-align:center;colo
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What does ADS-B mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ADS-B is the signal that aircraft broadcast about themselves — their position, altitude, speed and flight number. Ground receivers pick it up, which is how live flight maps know where planes are."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is a plane missing from the map?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A plane may be out of receiver range, flying too low, or its signal may be briefly lost. The map only shows planes whose live signal is being received right now."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How fresh is the data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The feed refreshes every few minutes, so the planes you see are the ones flying right now, not a recording. If the map is empty for a moment, it is refreshing."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header><div class="topbar">
