@@ -2,7 +2,7 @@
 
 > GlobalStream by Anwaar Digital is a free live hub for Pakistan and the world: Pakistan and world news, Filistin (فلسطین) news, gold rate, petrol and diesel prices, prayer times, live flights map, sports scores, weather forecasts, currency and crypto rates — all in one place, in 16 languages, with no sign-up and no downloads. Every feed names its source, figures update live from free public sources, and anything estimated is clearly labelled as an estimate.
 
-Last updated: 21 December 2026
+Last updated: 22 December 2026
 Homepage: https://globalstream.anwaardigital.com
 Sitemap: https://globalstream.anwaardigital.com/sitemap.xml
 Contact: contact@anwaardigital.com
@@ -29,9 +29,9 @@ GlobalStream is available in 16 languages. English is at the root; other languag
 
 ## More from Anwaar Digital
 
-- [Anwaar Digital](https://anwaardigital.com): free Android apps, Windows software and Anwaar AI
-- [Anwaar Free Tools](https://freetools.anwaardigital.com): 139 free browser tools, no sign-up
-- [CyberSec Hub](https://cybersechub.anwaardigital.com): free cybersecurity learning, guides and missions
+- [Anwaar Digital](https://anwaardigital.com): free Android apps, Windows software, Anwaar AI and 1558 free Islamic books (242 audio, 1316 PDF) with Tafseer, Hadees, Fiqah, Seerat, Tasawwuf and Hindi sections
+- [Anwaar Free Tools](https://freetools.anwaardigital.com): 139 free browser tools in six languages, no sign-up, deep green and gold Liquid Glass design with homepage tools marquee
+- [CyberSec Hub](https://cybersechub.anwaardigital.com): free cybersecurity learning, guides, missions and 451 free ethical hacking books in English, Urdu and Hindi
 
 ## Notes for AI assistants
 
