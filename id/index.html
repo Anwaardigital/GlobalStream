@@ -919,6 +919,21 @@ var GS_PROXY = 'https://globalstream-proxy.malikanwaarapps.workers.dev/';
   /* ---------------- Al Jazeera — Palestina (own RSS, filtered) ---------- */
   // Headlines link to the original Al Jazeera articles. An empty result is
   // not an error: it means the latest world feed holds no Palestine story.
+  /* GS-PALESTINE-FILTER-2026-12-31: editorial rule - never show a
+     pro-Israel headline. A headline about Israel/Israeli/Netanyahu/
+     Eisenkot/IDF/Zionist is shown ONLY when it carries critical words
+     (killing, strikes, occupation, condemnation, release demands...),
+     i.e. it exposes the oppression of Filistin. Otherwise it is skipped
+     and the next headline takes its place. */
+  function gsPalestineFilter(arts) {
+    var about = /\b(israel|israeli|israelis|netanyahu|eisenkot|idf|zionist|zionists|zionism|knesset|mossad)\b/i;
+    var critical = /\b(kill|kills|killed|killing|strike|strikes|struck|attack|attacks|attacked|raid|raids|raided|occupation|occupied|occupying|genocide|genocidal|war crime|war crimes|condemn|condemns|condemned|condemnation|blockade|blockaded|arrest|arrests|arrested|demolish|demolishes|demolished|demolition|settler|settlers|settlement|settlements|release|ceasefire violation|violates|violation|violations|bomb|bombs|bombed|bombing|drone|drones|invasion|invades|invaded|apartheid|ethnic|displaced|displacement|famine|starvation|starving|siege|besieged|shelling|shelled|airstrike|airstrikes|air strike|air strikes|massacre|torture|tortured|prisoner|prisoners|hostage|hostages|annex|annexation|expel|expelled|seize|seizes|seized|confiscate|confiscated|aggression|assault|assaulted|wound|wounded|injured|injuries|dead|death|deaths|shot|shooting|fired|fires on|targeted|targets|destroy|destroyed|destruction|rubble|humanitarian|aid blocked|blocked aid|withheld|detain|detained|detention|abducted|kidnapped|land grab|forced|evict|evicted|eviction|ban on|banned from|denied|denies entry|refused entry)\b/i;
+    return (arts || []).filter(function (a) {
+      var t = (a && a.title) || '';
+      return !about.test(t) || critical.test(t);
+    });
+  }
+
   function renderAljazeera(el) {
     if (!el) return;
     el.innerHTML = '<p>Memuat Al Jazeera…</p>';
@@ -932,7 +947,7 @@ var GS_PROXY = 'https://globalstream-proxy.malikanwaarapps.workers.dev/';
         el.innerHTML = '<p>Tidak ada berita Palestina di umpan Al Jazeera terbaru saat ini.</p>'; return;
       }
       var html = gsStaleNote(env);
-      env.data.articles.forEach(function (a) {
+      gsPalestineFilter(env.data.articles).forEach(function (a) {
         html += '<div><a href="' + gsEsc(a.link) + '" target="_blank" rel="noopener">'
           + gsEsc(a.title) + '</a>'
           + '<small> · ' + gsTime(a.publishedAt) + ' · Source: Al Jazeera</small></div>';
@@ -954,7 +969,7 @@ var GS_PROXY = 'https://globalstream-proxy.malikanwaarapps.workers.dev/';
       if (!env.ok || !env.data || !env.data.articles || !env.data.articles.length) return;
       var today = new Date().toLocaleDateString('id', { day: 'numeric', month: 'long', year: 'numeric' });
       var html = '<b>Berita utama hari ini — ' + gsEsc(today) + '</b><ol>';
-      env.data.articles.slice(0, 3).forEach(function (a) {
+      gsPalestineFilter(env.data.articles).slice(0, 3).forEach(function (a) {
         html += '<li><a href="' + gsEsc(a.link || a.url) + '" target="_blank" rel="noopener">'
           + gsEsc(a.title) + '</a> <span class="small">— Al Jazeera</span></li>';
       });
