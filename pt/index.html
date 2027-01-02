@@ -186,9 +186,9 @@ gtag('config', 'G-4YP8XZTMPH');
 <!-- GS-WAVE2-2026-11-05: static top headlines so search engines do not see an empty news section. Snapshot refreshed 31 December 2026 from Al Jazeera's live feed; renderTopStories rewrites this block from the live feed on every load, so it never goes stale for visitors. -->
 <div class="mini feat" id="gs-topstories" data-kw="top headlines today"><b>Principais notícias de hoje — 31 de dezembro de 2026</b>
 <ol>
-<li><a href="https://www.aljazeera.com/news/2026/12/31/guterres-praises-unifil-mission-in-lebanon-as-peacekeepers-mandate-ends?traffic_source=rss" target="_blank" rel="noopener">Guterres praises UNIFIL mission in Lebanon as peacekeepers’ mandate ends</a> <span class="small">— Al Jazeera</span></li>
-<li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/31/aje-onl-nf_israeli-drone-strikes-syrian-bus-in-north-lebanon-301226?traffic_source=rss" target="_blank" rel="noopener">Israeli drone strikes Syrian passenger bus in north Lebanon</a> <span class="small">— Al Jazeera</span></li>
-<li><a href="https://www.aljazeera.com/news/2026/12/30/lawmakers-call-on-israel-to-release-palestinian-us-citizen-hatem-mohtaseb?traffic_source=rss" target="_blank" rel="noopener">Lawmakers call on Israel to release Palestinian US citizen Hatem Mohtaseb</a> <span class="small">— Al Jazeera</span></li>
+<li><a href="https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?traffic_source=rss" target="_blank" rel="noopener">Iran war live: US, Israel launch air strikes as blasts rock Iran</a> <span class="small">— Al Jazeera</span></li>
+<li><a href="https://www.aljazeera.com/video/newsfeed/2027/1/2/iran-fires-missiles-at-israel-in-retaliation-to-us-israeli-strikes?traffic_source=rss" target="_blank" rel="noopener">Iran fires missiles at Israel in retaliation to US-Israeli strikes</a> <span class="small">— Al Jazeera</span></li>
+<li><a href="https://www.aljazeera.com/video/newsfeed/2027/1/2/us-media-reports-israel-tried-to-assassinate-irans-supreme-leader?traffic_source=rss" target="_blank" rel="noopener">US Media reports Israel tried to assassinate Iran’s Supreme Leader</a> <span class="small">— Al Jazeera</span></li>
 </ol>
 <p class="small">Instantâneo do feed ao vivo da Al Jazeera, 31 de dezembro de 2026. Novas manchetes carregam abaixo quando o feed de notícias responde.</p><p class="small"><a href="/pt/world-news.html">Abrir a página de notícias mundiais ao vivo →</a></p><p class="small">Última atualização: 31 de dezembro de 2026</p></div>
 <div class="grid">
@@ -581,12 +581,12 @@ var GS_PROXY = 'https://globalstream-proxy.malikanwaarapps.workers.dev/';
     el.innerHTML = '<p>Carregando notícias…</p>';
     /* v=2: bypasses pre-policy cached beats (before the pro-Israel outlet
        blocklist was added). */
-    gsGet('news', { beat: beat, v: '2' }).then(function (env) {
+    gsGet('news', { beat: beat, v: '3' }).then(function (env) {
       if (!env.ok || !env.data || !env.data.articles || !env.data.articles.length) {
         el.innerHTML = gsErrorHTML(); return;
       }
       var html = gsStaleNote(env);
-      env.data.articles.forEach(function (a) {
+      gsPalestineFilter(env.data.articles).forEach(function (a) {
         html += '<article class="gs-news-item">'
           + (a.image ? '<img src="' + gsEsc(a.image) + '" alt="" loading="lazy">' : '')
           + '<h4><a href="' + gsEsc(a.url) + '" target="_blank" rel="noopener">'
@@ -927,7 +927,7 @@ var GS_PROXY = 'https://globalstream-proxy.malikanwaarapps.workers.dev/';
      and the next headline takes its place. */
   function gsPalestineFilter(arts) {
     var about = /\b(israel|israeli|israelis|netanyahu|eisenkot|idf|zionist|zionists|zionism|knesset|mossad)\b/i;
-    var critical = /\b(kill|kills|killed|killing|strike|strikes|struck|attack|attacks|attacked|raid|raids|raided|occupation|occupied|occupying|genocide|genocidal|war crime|war crimes|condemn|condemns|condemned|condemnation|blockade|blockaded|arrest|arrests|arrested|demolish|demolishes|demolished|demolition|settler|settlers|settlement|settlements|release|ceasefire violation|violates|violation|violations|bomb|bombs|bombed|bombing|drone|drones|invasion|invades|invaded|apartheid|ethnic|displaced|displacement|famine|starvation|starving|siege|besieged|shelling|shelled|airstrike|airstrikes|air strike|air strikes|massacre|torture|tortured|prisoner|prisoners|hostage|hostages|annex|annexation|expel|expelled|seize|seizes|seized|confiscate|confiscated|aggression|assault|assaulted|wound|wounded|injured|injuries|dead|death|deaths|shot|shooting|fired|fires on|targeted|targets|destroy|destroyed|destruction|rubble|humanitarian|aid blocked|blocked aid|withheld|detain|detained|detention|abducted|kidnapped|land grab|forced|evict|evicted|eviction|ban on|banned from|denied|denies entry|refused entry)\b/i;
+    var critical = /\b(kill|kills|killed|killing|strike|strikes|struck|attack|attacks|attacked|raid|raids|raided|occupation|occupied|occupying|genocide|genocidal|war crime|war crimes|condemn|condemns|condemned|condemnation|blockade|blockaded|arrest|arrests|arrested|demolish|demolishes|demolished|demolition|settler|settlers|settlement|settlements|release|ceasefire violation|violates|violation|violations|bomb|bombs|bombed|bombing|drone|drones|invasion|invades|invaded|apartheid|ethnic|displaced|displacement|famine|starvation|starving|siege|besieged|shelling|shelled|airstrike|airstrikes|air strike|air strikes|massacre|torture|tortured|prisoner|prisoners|hostage|hostages|annex|annexation|expel|expelled|seize|seizes|seized|confiscate|confiscated|aggression|assault|assaulted|wound|wounded|injured|injuries|dead|death|deaths|shot|shooting|fired|fires on|targeted|targets|destroy|destroyed|destruction|rubble|humanitarian|aid blocked|blocked aid|withheld|detain|detained|detention|abducted|kidnapped|land grab|forced|evict|evicted|eviction|ban on|banned from|denied|denies entry|refused entry|assassinate|assassinated|assassination|missile|missiles|retaliation|retaliates|explosion|explosions|blast|blasts)\b/i;
     return (arts || []).filter(function (a) {
       var t = (a && a.title) || '';
       return !about.test(t) || critical.test(t);
@@ -939,7 +939,7 @@ var GS_PROXY = 'https://globalstream-proxy.malikanwaarapps.workers.dev/';
     el.innerHTML = '<p>Carregando Al Jazeera…</p>';
     /* v=2: bypasses the cached first-fetch response, which used the old
        substring keyword filter (it wrongly matched 'Bahamas' and truces). */
-    gsGet('aljazeera', { v: '2' }).then(function (env) {
+    gsGet('aljazeera', { v: '3' }).then(function (env) {
       if (!env.ok || !env.data || !env.data.articles) {
         el.innerHTML = gsErrorHTML(); return;
       }
@@ -965,7 +965,7 @@ var GS_PROXY = 'https://globalstream-proxy.malikanwaarapps.workers.dev/';
   // 31 Dec 2026) stays on screen.
   function renderTopStories(el) {
     if (!el) return;
-    gsGet('aljazeera', { v: '2' }).then(function (env) {
+    gsGet('aljazeera', { v: '3' }).then(function (env) {
       if (!env.ok || !env.data || !env.data.articles || !env.data.articles.length) return;
       var today = new Date().toLocaleDateString('pt', { day: 'numeric', month: 'long', year: 'numeric' });
       var html = '<b>Principais notícias de hoje — ' + gsEsc(today) + '</b><ol>';
