@@ -158,9 +158,9 @@ function setErr(id,msg){ var el=$(id); if(el) el.innerHTML='<p class="err">'+esc
 
 function loadNews(){
   $('newsErr').textContent='';
-  fetchJSON(GS_PROXY+'?endpoint=news&beat=world').then(function(d){
+  fetchJSON(GS_PROXY+'?endpoint=news&beat=world&v=3').then(function(d){
     if(!d||!d.ok||!d.data||!d.data.articles){ setErr('newsList',(d&&d.error)||'Canlı haber akışı şu an kullanılamıyor. Lütfen birkaç dakika sonra tekrar deneyin.'); stamp('upd', d&&d.fetched_at); return; }
-    var arts=d.data.articles;
+    var arts=(d.data.articles||[]).filter(function(a){var t=a.title||'';var about=/\b(israel|israeli|israelis|netanyahu|eisenkot|idf|zionist|zionists|zionism|knesset|mossad)\b/i;var crit=/\b(kill|killed|killing|strike|strikes|struck|attack|attacks|attacked|raid|raids|occupation|occupied|genocide|condemn|condemned|blockade|arrest|arrested|demolish|demolished|settler|settlers|settlement|release|violation|violations|bomb|bombed|bombing|drone|drones|invasion|apartheid|displaced|famine|siege|shelling|airstrike|airstrikes|massacre|torture|prisoner|prisoners|annex|annexation|expel|expelled|seize|seized|aggression|assault|wounded|injured|dead|death|deaths|shot|shooting|destroy|destroyed|destruction|detain|detained|evict|evicted|assassinate|assassinated|missile|missiles|retaliation|explosion|explosions|blast|blasts)\b/i;return !about.test(t)||crit.test(t);});
     if(!arts.length){ $('newsList').innerHTML='<p>Şu an haber yok — lütfen yakında tekrar kontrol edin.</p>'; stamp('upd', d.fetched_at); return; }
     $('newsList').innerHTML=arts.map(function(a){
       var img=a.urlToImage||a.image||'';
